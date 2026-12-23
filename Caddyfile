@@ -1,0 +1,6 @@
+utgardnet.ddns.net {
+	reverse_proxy 127.0.0.1:8080 {
+		header_down +Content-Security-Policy "frame-ancestors 'self' https://halfe85.github.io"
+		header_down Set-Cookie "(?i)^(ADMIDIO_admidio_adm_SESSION_ID=.*);[ ]*SameSite=(Lax|Strict)(.*)$" "$1; SameSite=None$3"
+	}
+}

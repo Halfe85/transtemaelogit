@@ -16,3 +16,11 @@ adm_my_files/
 adm_plugins/
 runtime/
 uploads/
+*.backup
+*.bak
+*.tar
+*.tar.gz
+*.zip
+*.crt
+config.php
+adm_config.php

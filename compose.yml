@@ -5,7 +5,7 @@ services:
     platform: linux/arm64
     restart: unless-stopped
     ports:
-      - "${LAN_IP:?Sett LAN_IP i lokal .env}:8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -16,7 +16,7 @@ services:
       ADMIDIO_DB_USER: admidio
       ADMIDIO_DB_PASSWORD: "${DB_PASSWORD:?Sett DB_PASSWORD i lokal .env}"
       ADMIDIO_DB_TABLE_PRAEFIX: adm
-      ADMIDIO_ROOT_PATH: "http://${LAN_IP}:8080"
+      ADMIDIO_ROOT_PATH: "https://utgardnet.ddns.net"
       TZ: Europe/Oslo
     volumes:
       - admidio-files:/opt/app-root/src/adm_my_files
