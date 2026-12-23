@@ -1,0 +1,3 @@
+[submodule "admidio-source"]
+	path = admidio-source
+	url = https://github.com/Admidio/admidio.git

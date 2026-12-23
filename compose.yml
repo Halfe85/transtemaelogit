@@ -1,0 +1,46 @@
+name: admidio-local
+services:
+  admidio:
+    image: admidio/admidio:5.0.20
+    platform: linux/arm64
+    restart: unless-stopped
+    ports:
+      - "${LAN_IP:?Sett LAN_IP i lokal .env}:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ADMIDIO_DB_TYPE: mysql
+      ADMIDIO_DB_HOST: db:3306
+      ADMIDIO_DB_NAME: admidio
+      ADMIDIO_DB_USER: admidio
+      ADMIDIO_DB_PASSWORD: "${DB_PASSWORD:?Sett DB_PASSWORD i lokal .env}"
+      ADMIDIO_DB_TABLE_PRAEFIX: adm
+      ADMIDIO_ROOT_PATH: "http://${LAN_IP}:8080"
+      TZ: Europe/Oslo
+    volumes:
+      - admidio-files:/opt/app-root/src/adm_my_files
+      - admidio-plugins:/opt/app-root/src/adm_plugins
+      - admidio-themes:/opt/app-root/src/themes
+  db:
+    image: mariadb:11.4
+    platform: linux/arm64
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Sett DB_ROOT_PASSWORD i lokal .env}"
+      MARIADB_DATABASE: admidio
+      MARIADB_USER: admidio
+      MARIADB_PASSWORD: "${DB_PASSWORD:?Sett DB_PASSWORD i lokal .env}"
+      TZ: Europe/Oslo
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  admidio-files:
+  admidio-plugins:
+  admidio-themes:
+  database:
