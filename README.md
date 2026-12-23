@@ -1,7 +1,10 @@
-# Transtema EL og IT – klubbportal
+# Transtema EL og IT – portalinngang
 
-Selvhostet medlemsportal for lokale fagforeningsklubber.
+Statisk videresending til https://utgardnet.ddns.net/. Ingen innlogging, medlemsdata eller API-nøkler skal ligge på GitHub Pages.
 
-`main` reserveres for stabile versjoner. All utvikling foregår i `beta/vX.Y.Z`-grener.
+- main: stabil videresendingsside; Pages publiserer fra /.
+- dev/frontend: utvikling av videresendingssiden.
+- backend: HumHub-server på Raspberry Pi.
+- dev/backend: test og endringer av serveroppsettet.
 
-Foreløpig er dette kun initialisering av repository. Se beta-grenen for utvikling.
+Aktiver Pages i Settings → Pages → Deploy from a branch → main → / (root). Privat repository krever et GitHub-abonnement som støtter Pages fra private repoer. 
