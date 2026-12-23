@@ -1,0 +1,13 @@
+.env
+.env.*
+*.enc
+*.key
+*.pem
+*.sql.gz
+*.dump
+*.log
+.venv/
+__pycache__/
+*.pyc
+data/
+backups/

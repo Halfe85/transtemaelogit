@@ -1,0 +1,22 @@
+[Unit]
+Description=Transtema association backend
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=transtema
+Group=transtema
+WorkingDirectory=/opt/transtema-backend
+LoadCredentialEncrypted=backend.json:/etc/transtema/backend.enc
+ExecStart=/opt/transtema-backend/.venv/bin/python -m backend.main
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
